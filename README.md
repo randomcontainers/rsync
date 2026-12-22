@@ -158,7 +158,7 @@ Before compiling, the build checks the tarball against the SHA-256 recorded in `
 
 ## Updates
 
-The project checks the releases of [RsyncProject/rsync](https://github.com/RsyncProject/rsync/releases) every 15 minutes and skips pre-releases. A release is picked up once it is 24 hours old. Its tarball is checked against the SHA-256 digest GitHub recorded for the release asset, the new version and the tarball's SHA-256 are committed to `package.yml`, and the images are rebuilt. A release signed with a key that is not in `keys/rsync-release.gpg` fails to build until the key is added. Only the newest release is built; tags of older versions stay as they were last built.
+The project checks the releases of [RsyncProject/rsync](https://github.com/RsyncProject/rsync/releases) several times a day and skips pre-releases. A release is picked up once it is 24 hours old. Its tarball is checked against the SHA-256 digest GitHub recorded for the release asset, the new version and the tarball's SHA-256 are committed to `package.yml`, and the images are rebuilt. A release signed with a key that is not in `keys/rsync-release.gpg` fails to build until the key is added. Only the newest release is built; tags of older versions stay as they were last built.
 
 The images of the current version are also rebuilt when the Ubuntu or Alpine base image changes and at least every 7 days, so distro security fixes reach the current tags.
 
